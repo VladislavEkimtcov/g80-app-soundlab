@@ -1,0 +1,23 @@
+parked 1
+wait 12000
+shot 10_no_app_on_the_phone
+key jog press 1
+key push press
+wait 3000
+shot 11_place
+wait 14000
+shot 12_running
+key back press
+wait 3000
+shot 13_stopped
+key menu press
+wait 100
+shot 13b_menu
+key jog press 3
+key push press
+wait 100
+shot 13c_about
+key back press
+parked 0
+wait 200
+shot 14_not_parked

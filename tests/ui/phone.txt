@@ -1,0 +1,12 @@
+parked 1
+shot 00_start
+wait 2500
+shot 01_looking
+wait 2500
+shot 02_a
+wait 3000
+shot 03_b
+wait 4000
+shot 04_c
+wait 14000
+shot 05_done

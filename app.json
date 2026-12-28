@@ -1,0 +1,2 @@
+{"id": "soundlab", "name": "Sound Lab", "version": 1, "exec": "bin/soundlab", "icon": "data/icon.png", "protocol": "g80app/1",
+ "service": {"exec": "bin/soundlab-service"}, "min_free_mb": 4, "bluetooth": "phone", "lang": ["en"]}

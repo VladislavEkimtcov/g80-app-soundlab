@@ -1,0 +1,3 @@
+build/
+assets/*.flac
+release.keystore
