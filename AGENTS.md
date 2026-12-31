@@ -68,6 +68,8 @@ Check after each change: `./test.sh` passes and the screenshots show what you me
 2. `git tag v$(cat VERSION) && git push origin main v$(cat VERSION)`. The release workflow refuses a tag
    that differs from `VERSION`. Check: `gh run list -w Release -L 1` ends `success` and the release has
    `<id>-<VERSION>.g80pkg`.
+   The phone app is not built there (its signing key is on the owner's computer only): `android/build.sh`, then
+   `gh release upload v$(cat VERSION) android/build/soundlab.apk`. Raise `android/version.env` when it changed.
 3. In the owner's source repository:
    `python3 tools/g80source.py add https://github.com/<owner>/<repo>/releases/download/v<VERSION>/<id>-<VERSION>.g80pkg`,
    then `python3 tools/g80source.py check`, commit, push. Its workflow signs and publishes the index. Check:
