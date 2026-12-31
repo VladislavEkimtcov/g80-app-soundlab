@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# test.sh: every host test, those that do not depend on each other at the same time. Exit 0 = all pass. About half a minute.
+# test.sh: every host test, those that do not depend on each other at the same time. Exit 0 = all pass. About half a minute;
+# one that is not done after G80_TEST_LIMIT seconds (240) fails and says where it stood.
 #   service*    soundlabd.py on a stand-in car: takes, stop, crash, power off, a car that does not listen (Python 3, and 2.7 when it is there)
 #   analyze     the signals and tools/analyze.py against a made-up car with known faults
 #   ui_*        the screen with the real service and the launcher's real Bluetooth helper. Screenshots: build/host/soundlab/ui_*/run
@@ -14,7 +15,7 @@ cd "$D" || exit 1
 "$D/build.sh" host >/dev/null || exit 1
 L="$B/logs"; rm -rf "$L"; mkdir -p "$L"
 names=(); pids=()
-job() { local n="$1"; shift; { SECONDS=0; "$@"; r=$?; echo "$SECONDS s" >"$L/$n.time"; exit $r; } >"$L/$n" 2>&1 & names+=("$n"); pids+=($!); }
+job() { local n="$1"; shift; { SECONDS=0; python3 tests/limit.py "${G80_TEST_LIMIT:-240}" "$@"; r=$?; echo "$SECONDS s" >"$L/$n.time"; exit $r; } >"$L/$n" 2>&1 & names+=("$n"); pids+=($!); }
 job service python3 tests/test_service.py
 P2="$(ls -d "$HOME"/.pyenv/versions/2.7.*/bin/python 2>/dev/null | tail -1)"
 [ -z "$P2" ] || job service_py2 env G80_TEST_PYTHON="$P2" python3 tests/test_service.py
