@@ -31,6 +31,11 @@ jobs:
           repository: VladislavEkimtcov/g80-safety
           path: g80-safety
 
+      - name: Python 3.12 (the last one with audioop; the car's 2.6 has it, too)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Install llvm, lld and ffmpeg
         run: brew install llvm lld ffmpeg
 
